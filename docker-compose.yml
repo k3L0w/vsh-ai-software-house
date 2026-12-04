@@ -1,0 +1,118 @@
+# VSH AI Software House - Docker Compose baseline
+# STATUS: DRAFT - requires validation before first run (ETAPA 5+).
+# No secrets in this file. Use .env (local, not committed) based on .env.example.
+
+name: vsh-ai-software-house
+
+services:
+  egress-proxy:
+    build:
+      context: ./docker/egress-proxy
+      dockerfile: Dockerfile
+    container_name: vsh-egress-proxy
+    read_only: true
+    tmpfs:
+      - /tmp:noexec,nosuid,nodev,size=64m
+      - /var/run/squid:noexec,nosuid,nodev,size=16m,uid=13,gid=13,mode=0755
+      - /var/spool/squid:noexec,nosuid,nodev,size=128m,uid=13,gid=13,mode=0755
+    volumes:
+      - ./docker/egress-proxy/proxy.conf:/etc/squid/squid.conf:ro
+      - ./monitoring/proxy:/var/log/squid:rw
+    networks:
+      - vsh_internal
+      - vsh_egress
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    # Add minimal caps only if required by chosen proxy image/runtime; validate in ETAPA 6.
+    # cap_add:
+    #   - CHOWN
+    #   - DAC_OVERRIDE
+    #   - SETGID
+    #   - SETUID
+    init: true
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "squid -k check || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 20s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"
+    cpus: "1.00"
+    mem_limit: 512m
+    pids_limit: 256
+
+  opencode:
+    build:
+      context: ./docker/opencode
+      dockerfile: Dockerfile
+      args:
+        # Pinned to validated release (ETAPA 9: v2.4.4). Review before bumping.
+        OPENCODE_VERSION: "${OPENCODE_VERSION:-2.4.4}"
+    container_name: vsh-opencode
+    depends_on:
+      egress-proxy:
+        condition: service_healthy
+    user: "1000:1000"
+    working_dir: /workspace
+    command: ["sleep", "infinity"]
+    read_only: true
+    tmpfs:
+      - /tmp:noexec,nosuid,nodev,size=512m,uid=1000,gid=1000,mode=1777
+      - /home/node/.cache:noexec,nosuid,nodev,size=256m,uid=1000,gid=1000,mode=0755
+      - /home/node/.config:noexec,nosuid,nodev,size=64m,uid=1000,gid=1000,mode=0755
+      - /home/node/.local:noexec,nosuid,nodev,size=256m,uid=1000,gid=1000,mode=0755
+      - /home/opencode/.cache:noexec,nosuid,nodev,size=128m,uid=1000,gid=1000,mode=0755
+      - /home/opencode/.config:noexec,nosuid,nodev,size=64m,uid=1000,gid=1000,mode=0755
+      - /home/opencode/.local:noexec,nosuid,nodev,size=128m,uid=1000,gid=1000,mode=0755
+    volumes:
+      - ./workspace:/workspace:rw
+      - ./reports:/reports:rw
+      - ./.opencode:/workspace/.opencode:ro
+      - ./opencode.json:/workspace/opencode.json:ro
+    environment:
+      # Provider/model configured via .env (not committed). No secrets hardcoded.
+      OPENCODE_PROVIDER: "${OPENCODE_PROVIDER:-}"
+      OPENCODE_MODEL: "${OPENCODE_MODEL:-}"
+      OPENCODE_API_KEY: "${OPENCODE_API_KEY:-}"
+      OPENCODE_BASE_URL: "${OPENCODE_BASE_URL:-}"
+      HTTP_PROXY: "http://egress-proxy:3128"
+      HTTPS_PROXY: "http://egress-proxy:3128"
+      NO_PROXY: "localhost,127.0.0.1,::1,egress-proxy"
+      TZ: "${TZ:-UTC}"
+    networks:
+      - vsh_internal
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    init: true
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "opencode --version >/dev/null 2>&1 || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"
+    cpus: "2.00"
+    mem_limit: 2g
+    pids_limit: 512
+
+networks:
+  vsh_internal:
+    name: vsh_internal
+    internal: true
+  vsh_egress:
+    name: vsh_egress
+    driver: bridge

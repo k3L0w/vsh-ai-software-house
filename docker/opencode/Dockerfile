@@ -1,0 +1,42 @@
+# VSH OpenCode Engine - baseline (pin reviewed 2026-12-04; update with validation)
+# Base image pinned by digest for reproducibility (review periodically).
+FROM node:22-bookworm-slim@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb
+
+ARG DEBIAN_FRONTEND=noninteractive
+# Validated in ETAPA 9 runtime: opencode v2.4.4. Review before bumping.
+ARG OPENCODE_VERSION=2.4.4
+
+RUN apt-get update \
+  && apt-get install -y --no-install-recommends \
+    bash \
+    ca-certificates \
+    curl \
+    git \
+    jq \
+    openssh-client \
+    ripgrep \
+  && rm -rf /var/lib/apt/lists/*
+
+# Install OpenCode CLI (validate package/install method before ETAPA 5)
+RUN if [ "$OPENCODE_VERSION" = "latest" ]; then \
+      npm install -g @opencode/cli; \
+    else \
+      npm install -g "@opencode/cli@${OPENCODE_VERSION}"; \
+    fi \
+  && npm cache clean --force
+
+# Non-root user (handle base images that already define UID/GID 1000)
+RUN if ! getent group 1000 >/dev/null; then groupadd -g 1000 opencode; fi \
+  && if ! id -u 1000 >/dev/null 2>&1; then useradd -m -u 1000 -g 1000 -s /bin/bash opencode; fi \
+  && mkdir -p /workspace /reports /home/opencode/.cache \
+  && chown -R 1000:1000 /workspace /reports /home/opencode
+
+ENV HOME=/home/opencode
+ENV XDG_CONFIG_HOME=/home/opencode/.config
+ENV XDG_CACHE_HOME=/home/opencode/.cache
+
+WORKDIR /workspace
+USER 1000:1000
+
+# Default command is informational; runtime command defined by compose/operator.
+CMD ["opencode", "--help"]

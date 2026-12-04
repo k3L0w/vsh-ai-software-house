@@ -1,0 +1,88 @@
+# Secrets and credentials (NEVER commit)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.crt
+*.cer
+*.der
+id_rsa
+id_ed25519
+id_ecdsa
+*.ppk
+*.token
+*.secret
+*credentials*.json
+*service-account*.json
+
+# Local runtime data / volumes / backups
+data/
+volumes/
+backups/
+*.bak
+*.backup
+*.dump
+*.sql.gz
+
+# Logs and reports with sensitive data
+logs/
+*.log
+*.log.*
+monitoring/logs/
+monitoring/proxy/*
+!monitoring/proxy/.gitkeep
+reports/*
+!reports/.gitkeep
+!reports/README.md
+!reports/SECURITY_REPORTS/
+!reports/SECURITY_REPORTS/.gitkeep
+reports/tmp/
+reports/**/*.secret.*
+reports/**/*sensitive*
+
+# OS / editor / temp
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+.tmp/
+tmp/
+temp/
+.cache/
+
+# Dependencies / build artifacts
+node_modules/
+vendor/
+dist/
+build/
+coverage/
+.next/
+.nuxt/
+.turbo/
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Docker/local overrides (keep examples)
+docker-compose.override.yml
+*.local.yml
+
+# IDE
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.example.json
+
+# Test artifacts
+playwright-report/
+test-results/
+
+# Keep lockfiles/versioned dependency manifests (do NOT ignore lockfiles)
+# package-lock.json, pnpm-lock.yaml, yarn.lock, composer.lock, poetry.lock, etc. should be committed when applicable.
