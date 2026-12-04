@@ -24,3 +24,11 @@ The format is based on Keep a Changelog, and this project intends to follow Sema
 - Added confirmations/`--yes` to operational scripts (`start.sh`, `stop.sh`, `logs.sh`).
 - Created `reports/SECURITY_REPORTS/` and aligned documentation/status.
 - Removed runtime artifact `workspace/opencode.json` (empty, root-owned).
+
+### Added (P1-P3)
+- `reports/HOMOLOGATION_REPORT.md` with consolidated AC evidence and PENDING verdict.
+- P2 idempotency evidence: check/verify/status/config/build/up validated.
+- P3 branch protection attempt evidence (GitHub plan limitation on private repo).
+
+### Changed (P4)
+- Egress allowlist updated to include `.models.dev` (operator policy); reconfigured and validated (opencode.ai/models.dev allowed, example.com denied).

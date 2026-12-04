@@ -39,6 +39,7 @@ monitoring/proxy/*
 reports/*
 !reports/.gitkeep
 !reports/README.md
+!reports/HOMOLOGATION_REPORT.md
 !reports/SECURITY_REPORTS/
 !reports/SECURITY_REPORTS/.gitkeep
 reports/tmp/
@@ -83,6 +84,10 @@ docker-compose.override.yml
 # Test artifacts
 playwright-report/
 test-results/
+
+# Workspace runtime (infra repo tracks only .gitkeep)
+workspace/*
+!workspace/.gitkeep
 
 # Keep lockfiles/versioned dependency manifests (do NOT ignore lockfiles)
 # package-lock.json, pnpm-lock.yaml, yarn.lock, composer.lock, poetry.lock, etc. should be committed when applicable.
