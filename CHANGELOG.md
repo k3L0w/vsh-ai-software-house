@@ -54,3 +54,6 @@ The format is based on Keep a Changelog, and this project intends to follow Sema
 - `.hadolint.yaml` with documented exceptions (apt/npm pinning, system user).
 - Lint fixes: removed unused `MODE` in `installer/install.sh`; replaced `grep -q` pipe race in `installer/preflight.sh` (SC2337).
 - Tool images pinned by digest; `actions/checkout` pinned by SHA.
+
+### Security
+- Removed npm/corepack from the opencode runtime image (not needed by the CLI), eliminating the bundled `cross-spawn` critical CVE (`CVE-2026-137199`) reported by the Trivy image scan.
