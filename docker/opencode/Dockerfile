@@ -25,6 +25,11 @@ RUN if [ "$OPENCODE_VERSION" = "latest" ]; then \
     fi \
   && npm cache clean --force
 
+# Remove npm/corepack from the runtime image: not required by the OpenCode CLI
+# and it bundles its own dependency tree (e.g. cross-spawn), reducing surface.
+RUN rm -rf /usr/local/lib/node_modules/npm /usr/local/lib/node_modules/corepack \
+  && rm -f /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack
+
 # Non-root user (handle base images that already define UID/GID 1000)
 RUN if ! getent group 1000 >/dev/null; then groupadd -g 1000 opencode; fi \
   && if ! id -u 1000 >/dev/null 2>&1; then useradd -m -u 1000 -g 1000 -s /bin/bash opencode; fi \
