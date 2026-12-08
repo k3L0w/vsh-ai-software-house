@@ -1,6 +1,6 @@
 # VSH egress proxy - baseline (pin reviewed 2026-12-04; update with validation)
 # Base image pinned by digest for reproducibility (review periodically).
-FROM ubuntu:24.04@sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391
+FROM ubuntu:26.04@sha256:a8417def3fc37c2d8cf513fe69ef871d415a45a27847779fae461c5047710edd
 
 ARG DEBIAN_FRONTEND=noninteractive
 
