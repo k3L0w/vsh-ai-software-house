@@ -32,3 +32,8 @@ The format is based on Keep a Changelog, and this project intends to follow Sema
 
 ### Changed (P4)
 - Egress allowlist updated to include `.models.dev` (operator policy); reconfigured and validated (opencode.ai/models.dev allowed, example.com denied).
+
+### Added (P5)
+- Offline delegation evidence: orchestrator → QA subagent proven with a local OpenAI-compatible mock (5 model calls, child session `ses_...`, `<background-result kind="subagent">` round-trip). AC-09 marked **PARTIAL**.
+- Blocking evidence recorded for real-model test: free usage limit exhausted and no OpenCode Go subscription in the workspace.
+- Configuration note for v2.4.4: `OPENCODE_MODEL`/`OPENCODE_PROVIDER` are not read by the binary; model is selected via config/`--model`, while `OPENCODE_API_KEY` is honored.
