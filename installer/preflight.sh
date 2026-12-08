@@ -57,7 +57,7 @@ else
 fi
 
 for p in 3128 8080 3000; do
-  if ss -lnt 2>/dev/null | awk '{print $4}' | grep -q ":${p}$"; then
+  if ss -lnt 2>/dev/null | awk -v p=":${p}" '$4 ~ (p "$") { found = 1 } END { exit(found ? 0 : 1) }'; then
     warn "Port $p appears to be in use (verify before deployment)"
   else
     info "Port $p not currently listening"

@@ -47,3 +47,10 @@ The format is based on Keep a Changelog, and this project intends to follow Sema
 - Gemini free-tier provider enabled (no cost, no card): `GEMINI_API_KEY` / `GOOGLE_GENERATIVE_AI_API_KEY` plumbed through compose; egress allowlist extended to `generativelanguage.googleapis.com`.
 - Real delegation test passed: orchestrator → `subagent` → Qa Agent (session `ses_da89...`) → `P5_REAL_OK` with `google/gemini-3.5-flash-lite`. **AC-09 = PASS.**
 - Note: `gemini-2.5-flash-lite` is retired for new users; free tier uses `gemini-3.5-flash-lite`.
+
+### Added (CI)
+- GitHub Actions workflows: `ci.yml` (gitleaks full-history, shellcheck, hadolint, JSON/compose validation, image builds + smoke test) and `security.yml` (weekly Trivy fs/image scan without docker.sock).
+- `dependabot.yml` for weekly GitHub Actions and Docker base-image updates.
+- `.hadolint.yaml` with documented exceptions (apt/npm pinning, system user).
+- Lint fixes: removed unused `MODE` in `installer/install.sh`; replaced `grep -q` pipe race in `installer/preflight.sh` (SC2337).
+- Tool images pinned by digest; `actions/checkout` pinned by SHA.

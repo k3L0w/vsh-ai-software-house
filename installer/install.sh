@@ -3,7 +3,6 @@ set -Eeuo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
-MODE=""
 
 LOG_TS() { date -u +"%Y-%m-%dT%H:%M:%SZ"; }
 log() { printf '[%s] [%s] %s\n' "$(LOG_TS)" "$1" "$2"; }

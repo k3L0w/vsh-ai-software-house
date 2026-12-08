@@ -1,0 +1,11 @@
+# Hadolint configuration for VSH container images.
+# Rationale for ignored rules is documented inline; revisit when Dockerfiles change.
+
+ignored:
+  # Base images are pinned by digest; pinning apt package versions is brittle
+  # across mirrors and adds noise without improving reproducibility here.
+  - DL3008
+  # npm version is injected via ARG OPENCODE_VERSION; hadolint cannot resolve it.
+  - DL3016
+  # USER proxy: system user comes from the digest-pinned ubuntu base image.
+  - DL3066
