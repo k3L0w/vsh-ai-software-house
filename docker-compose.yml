@@ -82,6 +82,9 @@ services:
       OPENCODE_MODEL: "${OPENCODE_MODEL:-}"
       OPENCODE_API_KEY: "${OPENCODE_API_KEY:-}"
       OPENCODE_BASE_URL: "${OPENCODE_BASE_URL:-}"
+      # Google Gemini free-tier (P5 Plan B). Unused when empty.
+      GEMINI_API_KEY: "${GEMINI_API_KEY:-}"
+      GOOGLE_GENERATIVE_AI_API_KEY: "${GOOGLE_GENERATIVE_AI_API_KEY:-}"
       HTTP_PROXY: "http://egress-proxy:3128"
       HTTPS_PROXY: "http://egress-proxy:3128"
       NO_PROXY: "localhost,127.0.0.1,::1,egress-proxy"

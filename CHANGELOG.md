@@ -33,7 +33,17 @@ The format is based on Keep a Changelog, and this project intends to follow Sema
 ### Changed (P4)
 - Egress allowlist updated to include `.models.dev` (operator policy); reconfigured and validated (opencode.ai/models.dev allowed, example.com denied).
 
+### Changed (P3/AC-20)
+- Repository made public after full-history Gitleaks scan (3 commits, no leaks); `.env` never tracked.
+- Branch protection enabled on `main`: PR required (0 approvals), admins enforced, linear history, conversation resolution, force-push and deletion blocked.
+- Operational flow changes to branch + PR; direct pushes to `main` are rejected.
+
 ### Added (P5)
-- Offline delegation evidence: orchestrator → QA subagent proven with a local OpenAI-compatible mock (5 model calls, child session `ses_...`, `<background-result kind="subagent">` round-trip). AC-09 marked **PARTIAL**.
+- Offline delegation evidence: orchestrator → QA subagent proven with a local OpenAI-compatible mock (5 model calls, child session `ses_...`, `<background-result kind="subagent">` round-trip). Kept as historical evidence.
 - Blocking evidence recorded for real-model test: free usage limit exhausted and no OpenCode Go subscription in the workspace.
 - Configuration note for v2.4.4: `OPENCODE_MODEL`/`OPENCODE_PROVIDER` are not read by the binary; model is selected via config/`--model`, while `OPENCODE_API_KEY` is honored.
+
+### Added (P5/AC-09 — real model)
+- Gemini free-tier provider enabled (no cost, no card): `GEMINI_API_KEY` / `GOOGLE_GENERATIVE_AI_API_KEY` plumbed through compose; egress allowlist extended to `generativelanguage.googleapis.com`.
+- Real delegation test passed: orchestrator → `subagent` → Qa Agent (session `ses_da89...`) → `P5_REAL_OK` with `google/gemini-3.5-flash-lite`. **AC-09 = PASS.**
+- Note: `gemini-2.5-flash-lite` is retired for new users; free tier uses `gemini-3.5-flash-lite`.

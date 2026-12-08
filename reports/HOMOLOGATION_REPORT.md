@@ -5,7 +5,7 @@
 **Branch:** `main`  
 **Commit baseline:** `dd9e44e` (`feat(infra): bootstrap vsh ai software house baseline`); `0ed7302` (P1-P4)  
 **Remote:** `origin https://github.com/k3L0w/vsh-ai-software-house.git` (privado)  
-**Veredito:** **PENDING** (baseline técnico validado; homologação final depende de teste com modelo real e governança remota)
+**Veredito:** **PASS** (baseline técnico validado, delegação real comprovada e governança remota ativa; ressalvas de CI contínuo documentadas)
 
 ## Resumo executivo
 Infraestrutura VSH criada com Git-first, Docker isolado, egress proxy, agentes OpenCode e hardening baseline. P1-P3 executados: documentação/homologação atualizada, idempotência operacional validada, branch protection tentada (bloqueada por limitação de plano GitHub em repo privado).
@@ -33,7 +33,7 @@ Infraestrutura VSH criada com Git-first, Docker isolado, egress proxy, agentes O
 | AC-06 | Sem segredos | **PASS (baseline)** | Gitleaks no leaks; CI contínuo pendente |
 | AC-07 | OpenCode funcional | **PASS** | v2.4.4 |
 | AC-08 | Agentes carregados | **PASS** | 9 VSH + built-ins |
-| AC-09 | Delegação funcional | **PARTIAL** | Delegação orquestrador→subagente comprovada offline (mock local, sem custo); inferência real bloqueada por plano/conta (P5) |
+| AC-09 | Delegação funcional | **PASS** | Modelo real (Gemini free-tier `gemini-3.5-flash-lite`): orquestrador → `subagent` → Qa Agent (sessão `ses_da89...`), retorno `P5_REAL_OK` |
 | AC-10 | Não-root | **PASS** | containers non-root |
 | AC-11 | Sem Docker Socket | **PASS** | sem mount |
 | AC-12 | Rede segregada | **PASS** | internal, sem gateway direto |
@@ -44,12 +44,12 @@ Infraestrutura VSH criada com Git-first, Docker isolado, egress proxy, agentes O
 | AC-17 | Auditoria independente | **PASS (ressalvas)** | auditoria executada; bloqueios principais tratados; remanescentes P4/P5 |
 | AC-18 | Instalador idempotente | **PASS (controlado)** | P2: check/verify/status/config/build/up idempotentes; clean-host full install ainda recomendado |
 | AC-19 | Documentação | **PASS** | docs + relatório de homologação presentes |
-| AC-20 | Governança Git | **PENDING** | commit/push ok; branch protection bloqueada por plano GitHub (403) |
+| AC-20 | Governança Git | **PASS** | repo público + branch protection ativa (`main`: PR obrigatório, linear history, sem force push/delete, admins aplicados) |
 
 ## Bloqueios/pendências remanescentes
-1. **P3/AC-20:** Branch protection indisponível para repo privado no plano atual (HTTP 403). Opções: tornar repo público, upgrade de plano, ou documentar risco aceito.
-2. **P4:** Concluído para domínios informados (`.opencode.ai`, `.models.dev`); revisar ao adicionar novos provedores.
-3. **P5/AC-09:** Delegação validada offline (mock OpenAI-compatible local, 5 chamadas registradas: título, orquestrador, subagente QA em sessão própria `ses_...`, retorno ao orquestrador). Teste com modelo real continua **bloqueado por conta**: free limit esgotado e workspace sem assinatura OpenCode Go.
+1. **P3/AC-20:** resolvido — repositório tornado **público** (histórico escaneado com Gitleaks: 3 commits, no leaks; `.env` nunca versionado) e **branch protection ativada** em `main`.
+2. **P4:** allowlist ativa para `.opencode.ai`, `.models.dev` e `generativelanguage.googleapis.com` (Gemini free-tier); revisar ao adicionar novos provedores.
+3. **P5/AC-09:** resolvido — delegação comprovada com **modelo real** (Gemini free-tier) e, antes, com mock offline; ver seções de evidência P5.
 4. **CI:** Secret/SCA/container scan contínuos não configurados.
 
 ## Limitações
@@ -108,3 +108,70 @@ P5_SUBAGENT_OK
 - `opencode run --model opencode/flint-40b-free` → mesmo limite (não é isolado por modelo).
 
 **Nota de configuração (v2.4.4):** `OPENCODE_MODEL`/`OPENCODE_PROVIDER` não são lidos pelo binário; o modelo vem de `opencode.json` (`model`) ou da flag `--model`. `OPENCODE_API_KEY` é lido e autentica o provider `opencode`.
+
+## Evidência P3/AC-20 — Governança remota (repo público)
+
+**Decisão:** tornar o repositório público para habilitar branch protection no plano gratuito.
+
+**Pré-condições verificadas antes da exposição:**
+- Gitleaks sobre **todo o histórico** (`--log-opts="--all"`): 3 commits, ~54 KB, **no leaks found**.
+- `.env` nunca versionado (`git log --all -- .env` vazio).
+- Sem org IDs, chaves, e-mails ou IPs privados em arquivos rastreados (apenas faixas internas nas ACLs do proxy).
+
+**Execução:**
+```bash
+gh api -X PATCH repos/k3L0w/vsh-ai-software-house -f visibility=public
+gh api -X PUT repos/k3L0w/vsh-ai-software-house/branches/main/protection --input protection.json
+```
+
+**Configuração aplicada em `main`:**
+- Pull request obrigatório (0 aprovações exigidas — permite merge solo).
+- `enforce_admins: true` (regras valem também para o owner).
+- Histórico linear, conversas resolvidas.
+- Force push e deleção de branch **bloqueados**.
+
+**Verificação:**
+```json
+{"visibility":"PUBLIC"}
+{"pr_required":true,"approvals":0,"enforce_admins":true,"linear":true,"force_push":false,"deletions":false}
+```
+
+**Impacto operacional:** pushes diretos em `main` passam a ser rejeitados; alterações seguem por branch + PR.
+
+## Evidência P5 — Delegação real (Gemini free-tier, custo zero)
+
+**Contexto:** o teste com modelo real via OpenCode Zen/Go ficou bloqueado por plano (free limit esgotado, sem assinatura Go). Alternativa adotada: **Gemini free-tier** (sem cartão), com egress liberado apenas para `generativelanguage.googleapis.com`.
+
+**Configuração:**
+- `.env` (local, não versionado): `GEMINI_API_KEY` / `GOOGLE_GENERATIVE_AI_API_KEY` (formato `AQ.`).
+- `docker-compose.yml`: repassa as duas variáveis ao container.
+- `proxy.conf`: `acl allowed_domains dstdomain .opencode.ai .models.dev generativelanguage.googleapis.com`.
+
+**Validação de egress (log Squid):**
+```
+CONNECT generativelanguage.googleapis.com:443 → 200 TCP_TUNNEL (x4)
+example.com:443 → 403 TCP_DENIED
+```
+
+**Probe de inferência:**
+```bash
+opencode run --model google/gemini-3.5-flash-lite "Responda apenas: GEMINI_OK"
+# → GEMINI_OK
+```
+> `gemini-2.5-flash-lite` retornou "no longer available to new users"; free-tier atual em `gemini-3.5-flash-lite`.
+
+**Teste de delegação real:**
+```bash
+opencode run --auto --model google/gemini-3.5-flash-lite \
+  "Use a ferramenta subagent para delegar ao agente qa a tarefa: Responda apenas P5_REAL_OK. Depois retorne o resultado final."
+```
+
+**Resultado:**
+```
+✓ Responder P5_REAL_OK  Qa Agent
+> vsh-orchestrator · gemini-3.5-flash-lite
+... subagent (ses_da89cba4cffelcM1Km5B7R3F12) ...
+Resultado Final: P5_REAL_OK
+```
+
+**Conclusão:** delegação real orquestrador → subagente concluída com modelo real e custo zero. **AC-09 = PASS.**
