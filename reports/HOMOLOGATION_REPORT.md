@@ -30,7 +30,7 @@ Infraestrutura VSH criada com Git-first, Docker isolado, egress proxy, agentes O
 | AC-03 | Git inicializado | **PASS** | repo no alvo |
 | AC-04 | Branch principal | **PASS** | `main` |
 | AC-05 | Proteção Git | **PASS** | gitignore/gitattributes/editorconfig |
-| AC-06 | Sem segredos | **PASS (baseline)** | Gitleaks no leaks; CI contínuo pendente |
+| AC-06 | Sem segredos | **PASS** | Gitleaks no histórico; CI contínuo em push/PR (`.github/workflows/ci.yml`) |
 | AC-07 | OpenCode funcional | **PASS** | v2.4.4 |
 | AC-08 | Agentes carregados | **PASS** | 9 VSH + built-ins |
 | AC-09 | Delegação funcional | **PASS** | Modelo real (Gemini free-tier `gemini-3.5-flash-lite`): orquestrador → `subagent` → Qa Agent (sessão `ses_da89...`), retorno `P5_REAL_OK` |
@@ -40,7 +40,7 @@ Infraestrutura VSH criada com Git-first, Docker isolado, egress proxy, agentes O
 | AC-13 | Egress monitorado | **PASS** | proxy healthy/logs |
 | AC-14 | Destinos proibidos bloqueados | **PASS** | metadata/localhost/direto bloqueados; allowlist P4 (`.opencode.ai`, `.models.dev`) |
 | AC-15 | Persistência | **PASS** | restart preservou workspace |
-| AC-16 | QA operacional | **PASS (baseline)** | preflight/verify/checks; suíte dedicada pendente |
+| AC-16 | QA operacional | **PASS** | preflight/verify/checks + CI (shellcheck, hadolint, compose config, build) |
 | AC-17 | Auditoria independente | **PASS (ressalvas)** | auditoria executada; bloqueios principais tratados; remanescentes P4/P5 |
 | AC-18 | Instalador idempotente | **PASS (controlado)** | P2: check/verify/status/config/build/up idempotentes; clean-host full install ainda recomendado |
 | AC-19 | Documentação | **PASS** | docs + relatório de homologação presentes |
@@ -50,7 +50,7 @@ Infraestrutura VSH criada com Git-first, Docker isolado, egress proxy, agentes O
 1. **P3/AC-20:** resolvido — repositório tornado **público** (histórico escaneado com Gitleaks: 3 commits, no leaks; `.env` nunca versionado) e **branch protection ativada** em `main`.
 2. **P4:** allowlist ativa para `.opencode.ai`, `.models.dev` e `generativelanguage.googleapis.com` (Gemini free-tier); revisar ao adicionar novos provedores.
 3. **P5/AC-09:** resolvido — delegação comprovada com **modelo real** (Gemini free-tier) e, antes, com mock offline; ver seções de evidência P5.
-4. **CI:** Secret/SCA/container scan contínuos não configurados.
+4. **CI:** configurado no GitHub Actions (CI em push/PR; segurança semanal com Trivy e Dependabot). Revisar thresholds e atualizar digests periodicamente.
 
 ## Limitações
 - Sem garantia de segurança total.
@@ -175,3 +175,26 @@ Resultado Final: P5_REAL_OK
 ```
 
 **Conclusão:** delegação real orquestrador → subagente concluída com modelo real e custo zero. **AC-09 = PASS.**
+## Evidência CI — GitHub Actions
+
+**Workflows criados:**
+- `.github/workflows/ci.yml` (push/PR em `main`):
+  - `gitleaks` no histórico completo (fetch-depth 0, redact).
+  - `shellcheck` (installer + scripts), `hadolint` (Dockerfiles), `jq` (opencode.json), `docker compose config`.
+  - Build das duas imagens + smoke test (`opencode --version`).
+- `.github/workflows/security.yml` (semanal + manual):
+  - Trivy filesystem (`vuln,secret,misconfig`, HIGH/CRITICAL, exit 1).
+  - Build da imagem opencode, `docker save` e scan Trivy da imagem (CRITICAL, `--ignore-unfixed`), sem uso de `docker.sock`.
+- `.github/dependabot.yml`: atualizações semanais de GitHub Actions e imagens Docker.
+
+**Supply chain:** imagens de ferramentas fixadas por digest (`gitleaks`, `hadolint`, `shellcheck`, `trivy`); `actions/checkout` fixado por SHA (`v4.2.2`). `permissions: contents: read`.
+
+**Correções de lint aplicadas:**
+- `installer/install.sh`: removida variável `MODE` não utilizada (SC2034).
+- `installer/preflight.sh`: removido `grep -q` em pipe com `pipefail` (SC2337), substituído por verificação em `awk`.
+
+**Validação local (pré-merge):**
+- `shellcheck -x` → exit 0.
+- `hadolint` (com `.hadolint.yaml`) → exit 0.
+- `docker compose config -q` → OK; `jq empty opencode.json` → OK.
+- `trivy fs` nos Dockerfiles → 0 misconfigurações HIGH/CRITICAL.

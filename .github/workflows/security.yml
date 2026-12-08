@@ -1,0 +1,46 @@
+name: Security
+
+on:
+  schedule:
+    # Weekly, Mondays 06:00 UTC
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  # Pinned by digest (supply-chain policy). Update deliberately.
+  TRIVY_IMAGE: aquasec/trivy@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36
+
+jobs:
+  scan:
+    name: Vulnerability and misconfiguration scan
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Trivy filesystem scan (repo config, secrets, vulns)
+        run: |
+          docker run --rm -v "$PWD:/src" "$TRIVY_IMAGE" fs \
+            --scanners vuln,secret,misconfig \
+            --severity HIGH,CRITICAL \
+            --exit-code 1 \
+            --no-progress \
+            /src
+
+      - name: Build opencode image for scanning
+        run: docker build -t vsh-opencode:scan ./docker/opencode
+
+      - name: Export image (no docker.sock usage)
+        run: docker save vsh-opencode:scan -o /tmp/vsh-opencode.tar
+
+      - name: Trivy image scan (CRITICAL, fixed only)
+        run: |
+          docker run --rm -v /tmp:/tmp "$TRIVY_IMAGE" image \
+            --input /tmp/vsh-opencode.tar \
+            --severity CRITICAL \
+            --ignore-unfixed \
+            --exit-code 1 \
+            --no-progress
