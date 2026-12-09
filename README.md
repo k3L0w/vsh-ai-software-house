@@ -4,9 +4,11 @@ Infraestrutura profissional para engenharia de software multiagente com OpenCode
 
 ## Status
 
-- **Etapa atual:** ETAPA 14 — Homologação **PENDENTE** (ETAPAS 1-13 executadas; correções aplicadas, aguardando checkpoint commit autorizado).
-- **Estado:** Stack Docker validada localmente (`vsh-egress-proxy`, `vsh-opencode` healthy no momento da validação). Sem garantias de segurança total.
-- **Repositório:** Git local, branch `main`, sem remote, **sem commits** (checkpoint pendente de autorização).
+**Homologação: PASS (baseline).** AC-09 (delegação real) validado com modelo real (Gemini free-tier). CI/segurança ativos no GitHub Actions. Ver `reports/HOMOLOGATION_REPORT.md`.
+
+## Portfólio / Oferta
+- Case técnico: `docs/PORTFOLIO_CASE.md`
+- Oferta de serviço: `docs/OFERTA_COMERCIAL.md`
 
 ## Visão geral
 
