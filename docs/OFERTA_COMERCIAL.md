@@ -31,6 +31,18 @@ Pequenos times, startups e desenvolvedores que querem usar agentes de IA no dia 
 ## Prova
 Case público com evidências: https://github.com/k3L0w/vsh-ai-software-house
 
+Case 02 — sistema de agendamento (produto): https://github.com/k3L0w/vsh-ai-software-house/blob/main/docs/CASE_02_BARBEARIA.md
+
+## Oferta complementar — sites e mini-sistemas
+
+Além do setup de ambiente com IA, entrego produto digital para pequenos negócios e agências:
+
+- Landing page de alta conversão (3–5 dias).
+- Landing + agendamento online + painel administrativo (5–7 dias).
+- Integrações (WhatsApp, calendário, pagamento) e manutenção mensal.
+
+Base white-label: o case 02 pode ser adaptado com a marca, os serviços e os horários do cliente, mantendo código, testes, Docker e documentação. Para agências, o modelo é de parceria técnica nos bastidores — ver `docs/PROSPECCAO_AGENCIAS.md`.
+
 ## Como contratar (modelo)
 1. Chamada curta de diagnóstico (30 min) — objetivo, restrições, provedor de modelo.
 2. Proposta com escopo/valor/prazo.

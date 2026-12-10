@@ -1,0 +1,47 @@
+{
+  "name": "Navalha & Ouro",
+  "tagline": "Barbearia",
+  "phone": "5511999990000",
+  "phoneDisplay": "(11) 99999-0000",
+  "address": "Rua Augusta, 1200 — Consolação, São Paulo",
+  "addressShort": "Rua Augusta, 1200 · Consolação",
+  "instagram": "navalhaouro",
+  "timeZone": "America/Sao_Paulo",
+  "openTime": "08:00",
+  "closeTime": "17:00",
+  "lunchStart": "12:00",
+  "lunchEnd": "14:00",
+  "workDays": [1, 2, 3, 4, 5, 6],
+  "slotMinutes": 30,
+  "minLeadMinutes": 30,
+  "maxAdvanceDays": 30,
+  "services": [
+    {
+      "id": "corte",
+      "name": "Corte",
+      "durationMin": 30,
+      "price": 45,
+      "description": "Máquina, tesoura e navalha no acabamento. Do clássico ao degradê.",
+      "image": "/assets/service-corte.jpg",
+      "imageAlt": "Barbeiro finalizando um corte masculino com tesoura"
+    },
+    {
+      "id": "barba",
+      "name": "Barba",
+      "durationMin": 30,
+      "price": 35,
+      "description": "Toalha quente, navalha e finalização com balm. Sem irritação.",
+      "image": "/assets/service-barba.jpg",
+      "imageAlt": "Barbeiro aparando a barba de um cliente com tesoura"
+    },
+    {
+      "id": "combo",
+      "name": "Corte + Barba",
+      "durationMin": 60,
+      "price": 70,
+      "description": "O pacote completo para sair pronto para a semana.",
+      "image": "/assets/service-combo.jpg",
+      "imageAlt": "Homem com corte e barba recém-feitos"
+    }
+  ]
+}

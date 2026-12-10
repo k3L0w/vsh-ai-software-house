@@ -7,8 +7,11 @@ Infraestrutura profissional para engenharia de software multiagente com OpenCode
 **Homologação: PASS (baseline).** AC-09 (delegação real) validado com modelo real (Gemini free-tier). CI/segurança ativos no GitHub Actions. Ver `reports/HOMOLOGATION_REPORT.md`.
 
 ## Portfólio / Oferta
-- Case técnico: `docs/PORTFOLIO_CASE.md`
+- Case 01 (infraestrutura + agentes): `docs/PORTFOLIO_CASE.md`
+- Case 02 (produto: agendamento para barbearia): `docs/CASE_02_BARBEARIA.md`
+- Código do case 02: `workspace/barber-demo/`
 - Oferta de serviço: `docs/OFERTA_COMERCIAL.md`
+- Prospecção e parceria com agências: `docs/PROSPECCAO_AGENCIAS.md`
 
 ## Visão geral
 
@@ -29,7 +32,7 @@ Componentes planejados:
 ├── docker/                # Dockerfiles e configurações de containers
 ├── installer/             # Scripts de instalação/verificação
 ├── scripts/               # Scripts operacionais
-├── workspace/             # Projetos gerenciados (Git independente por projeto)
+├── workspace/             # projetos gerenciados (case 02 em barber-demo/)
 ├── monitoring/            # Monitoramento e observabilidade
 ├── reports/               # Relatórios de discovery, testes e auditoria
 ├── .env.example           # Exemplo de variáveis de ambiente (sem segredos)

@@ -88,6 +88,8 @@ test-results/
 # Workspace runtime (infra repo tracks only .gitkeep)
 workspace/*
 !workspace/.gitkeep
+# Segundo case público: demo de agendamento (dados/segredos seguem ignorados)
+!workspace/barber-demo/
 
 # Keep lockfiles/versioned dependency manifests (do NOT ignore lockfiles)
 # package-lock.json, pnpm-lock.yaml, yarn.lock, composer.lock, poetry.lock, etc. should be committed when applicable.

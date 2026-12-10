@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Navalha &amp; Ouro — Barbearia | Agende seu horário</title>
+  <meta name="description" content="Corte e barba com hora marcada na Consolação, São Paulo. Agenda aberta de segunda a sábado, das 8h às 17h. Reserve em 30 segundos, sem cadastro e sem taxa.">
+  <meta name="theme-color" content="#0b0907">
+  <meta property="og:title" content="Navalha &amp; Ouro — Barbearia">
+  <meta property="og:description" content="Corte e barba com hora marcada. Escolha serviço, dia e horário e reserve em 30 segundos.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="/assets/hero.jpg">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Pular para o conteúdo</a>
+
+  <header class="site-header" id="top" data-header>
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Navalha &amp; Ouro — início">
+        <span class="brand-mark" aria-hidden="true">N<em>&amp;</em>O</span>
+        <span class="brand-text">Navalha <em>&amp;</em> Ouro<small>Barbearia</small></span>
+      </a>
+      <nav class="site-nav" aria-label="Navegação principal">
+        <a href="#servicos">Serviços</a>
+        <a href="#barbearia">A barbearia</a>
+        <a href="#depoimentos">Depoimentos</a>
+        <a href="#contato">Contato</a>
+      </nav>
+      <a class="btn btn-gold btn-sm header-cta" href="#agendar">Agendar horário</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>Barbearia · Consolação, São Paulo</p>
+        <h1 id="hero-title">Corte e barba<br><em>com hora marcada.</em></h1>
+        <p class="hero-copy">Sem fila e sem espera. Escolha o serviço, o dia e o horário, confirme em 30 segundos — e sente na cadeira.</p>
+        <div class="hero-actions">
+          <a class="btn btn-gold btn-lg" href="#agendar">Agendar meu horário</a>
+          <a class="btn btn-ghost btn-lg" href="#servicos">Ver serviços</a>
+        </div>
+        <ul class="hero-proof">
+          <li><strong>4,9</strong><span>★ no Google</span></li>
+          <li><strong>+1.800</strong><span>clientes atendidos</span></li>
+          <li><strong>12 anos</strong><span>de cadeira</span></li>
+        </ul>
+      </div>
+      <div class="hero-schedule" aria-hidden="true">
+        <span class="pulse-dot"></span>
+        <span id="hero-hours">Agenda aberta · Seg a sáb, 8h às 17h</span>
+      </div>
+    </section>
+
+    <div class="service-strip" aria-hidden="true">
+      <div class="container">
+        <span>Corte clássico</span><span>Degradê</span><span>Barba desenhada</span><span>Toalha quente</span><span>Atendimento individual</span>
+      </div>
+    </div>
+
+    <section class="section" id="servicos" aria-labelledby="services-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Serviços</p>
+          <h2 id="services-title">O essencial, feito bem feito.</h2>
+          <p class="section-copy">Três serviços, preço fixo e zero enrolação. Você escolhe o que precisa e sai pronto.</p>
+        </div>
+        <div class="service-grid" id="services-grid" aria-busy="true"></div>
+        <p class="service-note">Preços fixos · Sem taxa de reserva · Pagamento na barbearia (Pix, cartão ou dinheiro)</p>
+      </div>
+    </section>
+
+    <section class="section booking-section" id="agendar" aria-labelledby="booking-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Agenda online</p>
+          <h2 id="booking-title">Escolha seu horário.</h2>
+          <p class="section-copy">Leva menos de um minuto. Sem cadastro, sem taxa. A confirmação sai na hora.</p>
+        </div>
+
+        <div class="booking-shell" id="booking-shell">
+          <div class="booking-form-wrap">
+            <noscript>
+              <p class="form-banner">Ative o JavaScript para reservar pelo site ou chame no WhatsApp: <a href="https://wa.me/5511999990000" data-whatsapp>falar com a barbearia</a>.</p>
+            </noscript>
+            <form id="booking-form" novalidate>
+              <fieldset class="step">
+                <legend class="step-head"><span class="step-num" aria-hidden="true">1</span> Escolha o serviço</legend>
+                <div class="service-options" id="service-options" role="radiogroup" aria-label="Serviço"></div>
+                <p class="field-error" id="err-serviceId"></p>
+              </fieldset>
+
+              <fieldset class="step">
+                <legend class="step-head"><span class="step-num" aria-hidden="true">2</span> Escolha o dia</legend>
+                <div class="date-strip" id="date-strip" role="group" aria-label="Datas disponíveis"></div>
+                <p class="step-hint" id="date-hint">Segunda a sábado · 8h às 17h</p>
+                <p class="field-error" id="err-date"></p>
+              </fieldset>
+
+              <fieldset class="step">
+                <legend class="step-head"><span class="step-num" aria-hidden="true">3</span> Escolha o horário</legend>
+                <div class="slots-region" id="slots-wrap" aria-live="polite" aria-busy="true">
+                  <div class="slots-skeleton" aria-hidden="true">
+                    <span></span><span></span><span></span><span></span><span></span><span></span>
+                  </div>
+                </div>
+                <p class="field-error" id="err-time"></p>
+              </fieldset>
+
+              <fieldset class="step">
+                <legend class="step-head"><span class="step-num" aria-hidden="true">4</span> Seus dados</legend>
+                <div class="form-grid">
+                  <div class="field">
+                    <label for="name">Nome completo</label>
+                    <input id="name" name="name" type="text" autocomplete="name" placeholder="Como podemos te chamar?" maxlength="80" required>
+                    <p class="field-error" id="err-name"></p>
+                  </div>
+                  <div class="field">
+                    <label for="phone">WhatsApp</label>
+                    <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 99999-9999" maxlength="16" required>
+                    <p class="field-hint">Usamos só para confirmar seu horário.</p>
+                    <p class="field-error" id="err-phone"></p>
+                  </div>
+                  <div class="field field-wide">
+                    <label for="notes">Alguma preferência? <span class="optional">(opcional)</span></label>
+                    <textarea id="notes" name="notes" rows="2" maxlength="280" placeholder="Ex.: degradê baixo, barba curta, sem máquina…"></textarea>
+                    <p class="field-error" id="err-notes"></p>
+                  </div>
+                </div>
+
+                <label class="consent">
+                  <input type="checkbox" id="consent" name="consent">
+                  <span>Autorizo o contato pelo WhatsApp e o uso dos meus dados apenas para este agendamento.</span>
+                </label>
+                <p class="field-error" id="err-consent"></p>
+
+                <div class="honeypot" aria-hidden="true">
+                  <label>Não preencha este campo <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+                </div>
+
+                <div class="form-banner" id="form-banner" role="alert" hidden></div>
+
+                <button class="btn btn-gold btn-lg btn-block" type="submit" id="submit-btn">Confirmar agendamento</button>
+                <p class="secure-note">Reserva na hora · Cancele até 2h antes · Sem taxa</p>
+              </fieldset>
+            </form>
+          </div>
+
+          <aside class="booking-summary" aria-label="Resumo do agendamento">
+            <p class="summary-eyebrow">Seu horário</p>
+            <div class="summary-service">
+              <span class="summary-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="6" cy="6" r="3"></circle>
+                  <circle cx="6" cy="18" r="3"></circle>
+                  <path d="M20 4 8.12 15.88M14.47 14.48 20 20M8.12 8.12 12 12"></path>
+                </svg>
+              </span>
+              <div>
+                <strong id="summary-service">Escolha o serviço</strong>
+                <span id="summary-duration">—</span>
+              </div>
+            </div>
+            <dl class="summary-list">
+              <div><dt>Data</dt><dd id="summary-date">—</dd></div>
+              <div><dt>Horário</dt><dd id="summary-time">—</dd></div>
+              <div><dt>Duração</dt><dd id="summary-duration-2">—</dd></div>
+            </dl>
+            <div class="summary-total"><span>Total</span><strong id="summary-total">—</strong></div>
+            <p class="summary-note">Pagamento na barbearia. Sem taxa de reserva.</p>
+            <a class="summary-whats" href="#" target="_blank" rel="noopener" data-whatsapp>Prefere falar no WhatsApp?</a>
+          </aside>
+        </div>
+
+        <div class="confirmation" id="confirmation" hidden>
+          <div class="confirmation-card">
+            <span class="confirmation-icon" aria-hidden="true">✓</span>
+            <p class="eyebrow">Reserva confirmada</p>
+            <h3 id="confirm-title">Horário reservado!</h3>
+            <p class="confirmation-sub" id="confirm-sub">Anotamos seu horário. Envie a confirmação no WhatsApp para a barbearia saber que você vem.</p>
+            <dl class="confirm-details" id="confirm-details"></dl>
+            <div class="confirmation-actions">
+              <a class="btn btn-gold" id="confirm-whats" href="#" target="_blank" rel="noopener">Enviar confirmação no WhatsApp</a>
+              <a class="btn btn-ghost" id="confirm-ics" href="#" download>Adicionar ao calendário</a>
+            </div>
+            <button class="link-btn" type="button" id="new-booking">Fazer outro agendamento</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section about-section" id="barbearia" aria-labelledby="about-title">
+      <div class="container split">
+        <div class="about-media reveal">
+          <img src="/assets/sobre.jpg" alt="Rafael, barbeiro, finalizando um corte com tesoura" loading="lazy" width="800" height="533">
+          <div class="about-badge"><strong>12</strong><span>anos de<br>estrada</span></div>
+        </div>
+        <div class="about-copy reveal">
+          <p class="eyebrow">Quem corta</p>
+          <h2 id="about-title">Rafael Duarte</h2>
+          <p class="lead">Barbeiro há 12 anos, especialista em degradê, tesoura e barba desenhada.</p>
+          <p>Comecei na cadeira do meu pai, em 2014, e desde 2019 comando a Navalha &amp; Ouro na Consolação. Aqui não tem atendimento em série: cada horário é reservado para um cliente, com tempo para conversar, entender o que você quer e acertar o acabamento.</p>
+          <ul class="check-list">
+            <li>Degradê, clássico e tesoura</li>
+            <li>Barba desenhada com toalha quente</li>
+            <li>Um cliente por horário, sem pressa</li>
+          </ul>
+          <a class="btn btn-ghost" href="#agendar">Agendar com Rafael</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section testimonials-section" id="depoimentos" aria-labelledby="testimonials-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Depoimentos</p>
+          <h2 id="testimonials-title">Quem senta na cadeira, volta.</h2>
+          <p class="section-copy">Nota 4,9 no Google com mais de 300 avaliações.</p>
+        </div>
+        <div class="testimonial-grid">
+          <figure class="testimonial reveal">
+            <div class="stars" aria-label="5 de 5 estrelas">★★★★★</div>
+            <blockquote>“Cheguei no horário e fui atendido na hora. Corte impecável, conversa boa e zero pressa. Virou meu barbeiro fixo.”</blockquote>
+            <figcaption><span class="avatar" aria-hidden="true">BM</span><span><strong>Bruno M.</strong><small>Cliente desde 2021</small></span></figcaption>
+          </figure>
+          <figure class="testimonial reveal">
+            <div class="stars" aria-label="5 de 5 estrelas">★★★★★</div>
+            <blockquote>“A barba ficou perfeita e sem irritação. Dá para ver que o Rafael cuida do detalhe. Agendei pelo site em um minuto.”</blockquote>
+            <figcaption><span class="avatar" aria-hidden="true">DS</span><span><strong>Diego S.</strong><small>Cliente desde 2023</small></span></figcaption>
+          </figure>
+          <figure class="testimonial reveal">
+            <div class="stars" aria-label="5 de 5 estrelas">★★★★★</div>
+            <blockquote>“Ambiente tranquilo, atendimento pontual e um acabamento que dura. O combo vale cada centavo.”</blockquote>
+            <figcaption><span class="avatar" aria-hidden="true">TR</span><span><strong>Thiago R.</strong><small>Cliente desde 2022</small></span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section location-section" id="contato" aria-labelledby="location-title">
+      <div class="container split">
+        <div class="location-copy reveal">
+          <p class="eyebrow">Onde fica</p>
+          <h2 id="location-title">Bem no meio da Augusta.</h2>
+          <p>Fácil de chegar, difícil de esquecer. Metrô Consolação a 8 minutos a pé e estacionamento na rua.</p>
+          <dl class="contact-list">
+            <div>
+              <dt>Endereço</dt>
+              <dd id="shop-address">Rua Augusta, 1200 — Consolação, São Paulo</dd>
+            </div>
+            <div>
+              <dt>Horário</dt>
+              <dd><span id="shop-hours">Seg a sáb · 8h às 17h</span><br><span class="muted" id="shop-lunch">Almoço: 12h às 14h</span></dd>
+            </div>
+            <div>
+              <dt>Contato</dt>
+              <dd>
+                <a id="shop-phone-link" href="tel:+5511999990000"><span id="shop-phone-text">(11) 99999-0000</span></a>
+                · <a id="shop-instagram-link" href="https://instagram.com/navalhaouro" target="_blank" rel="noopener">@navalhaouro</a>
+              </dd>
+            </div>
+          </dl>
+          <div class="location-actions">
+            <a class="btn btn-gold" id="shop-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Rua%20Augusta%2C%201200%2C%20S%C3%A3o%20Paulo" target="_blank" rel="noopener">Ver no mapa</a>
+            <a class="btn btn-ghost" href="#agendar">Agendar horário</a>
+          </div>
+        </div>
+        <div class="location-media reveal">
+          <img src="/assets/ambiente.jpg" alt="Cadeira de barbeiro vintage no salão" loading="lazy" width="800" height="533">
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark" aria-hidden="true">N<em>&amp;</em>O</span>
+        <div>
+          <strong>Navalha &amp; Ouro</strong>
+          <span>Barbearia · <span id="shop-address-footer">Rua Augusta, 1200 · Consolação</span></span>
+        </div>
+      </div>
+      <p class="footer-note">Demo de portfólio · dados fictícios · fotos: Unsplash<br>Feito pela <a href="https://github.com/k3L0w/vsh-ai-software-house" target="_blank" rel="noopener">VSH AI Software House</a></p>
+      <p class="footer-copy">© <span id="footer-year">2026</span> Navalha &amp; Ouro</p>
+    </div>
+  </footer>
+
+  <div class="mobile-cta" id="mobile-cta">
+    <div><span>Agenda aberta</span><strong>Seg a sáb · 8h às 17h</strong></div>
+    <a class="btn btn-gold" href="#agendar">Agendar</a>
+  </div>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>
