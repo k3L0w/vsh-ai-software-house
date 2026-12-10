@@ -1,0 +1,15 @@
+.git
+.gitignore
+docker-compose.yml
+Dockerfile
+.dockerignore
+data
+docs
+node_modules
+npm-debug.log*
+test
+scripts
+README.md
+.env
+.env.*
+*.md

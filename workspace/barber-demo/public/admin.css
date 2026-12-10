@@ -1,0 +1,351 @@
+/* Painel interno — reaproveita tokens e componentes do styles.css */
+
+.admin-body {
+  padding-top: var(--header-h);
+  padding-bottom: 4rem;
+}
+
+.admin-main {
+  padding-top: 2.5rem;
+}
+
+.admin-gate {
+  display: grid;
+  min-height: calc(100svh - var(--header-h) - 8rem);
+  place-items: center;
+}
+
+.admin-card {
+  width: min(100%, 420px);
+  padding: 2.2rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background:
+    radial-gradient(80% 60% at 50% 0%, rgba(201, 162, 90, 0.09), transparent 70%),
+    var(--surface);
+  box-shadow: var(--shadow-lg);
+}
+
+.admin-card h1 {
+  margin-bottom: 0.6rem;
+  font-size: 2rem;
+}
+
+.admin-lead {
+  margin: 0 0 1.4rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.gate-form .field {
+  margin-bottom: 0.9rem;
+}
+
+.admin-hint {
+  margin: 1.2rem 0 0;
+  color: var(--muted-2);
+  font-size: 0.72rem;
+  line-height: 1.6;
+}
+
+.admin-hint code {
+  padding: 0.1rem 0.35rem;
+  border: 1px solid var(--line-soft);
+  border-radius: 4px;
+  background: var(--bg-soft);
+  color: var(--gold-strong);
+  font-size: 0.7rem;
+}
+
+.admin-panel {
+  padding-bottom: 3rem;
+}
+
+.admin-topbar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.4rem;
+}
+
+.admin-topbar h1 {
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+}
+
+.admin-topbar .link-btn {
+  margin: 0 0 0.4rem;
+}
+
+.admin-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  padding: 0.9rem;
+  margin-bottom: 1.2rem;
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+}
+
+.date-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.icon-btn {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--line-soft);
+  border-radius: 8px;
+  background: var(--bg-soft);
+  color: var(--cream-soft);
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.icon-btn:hover {
+  border-color: var(--gold);
+  color: var(--gold-strong);
+}
+
+#admin-date {
+  padding: 0.5rem 0.7rem;
+  border: 1px solid var(--line-soft);
+  border-radius: 8px;
+  background: var(--bg-soft);
+  color: var(--cream);
+  color-scheme: dark;
+}
+
+.admin-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.7rem;
+  margin-bottom: 1.2rem;
+}
+
+.stat-card {
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+}
+
+.stat-card span {
+  display: block;
+  color: var(--muted-2);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.stat-card strong {
+  display: block;
+  margin-top: 0.25rem;
+  color: var(--cream);
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.stat-card.is-gold strong {
+  color: var(--gold-strong);
+}
+
+.admin-list {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.booking-row {
+  display: grid;
+  grid-template-columns: 78px minmax(0, 1.5fr) minmax(120px, 0.7fr) auto auto;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.95rem 1.1rem;
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+}
+
+.booking-time strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.booking-time span {
+  color: var(--muted-2);
+  font-size: 0.68rem;
+}
+
+.booking-main strong {
+  display: block;
+  font-size: 0.92rem;
+}
+
+.booking-main span {
+  display: block;
+  color: var(--muted-2);
+  font-size: 0.72rem;
+  line-height: 1.5;
+}
+
+.booking-main .booking-notes {
+  margin-top: 0.2rem;
+  color: var(--muted);
+  font-style: italic;
+}
+
+.booking-service {
+  font-size: 0.85rem;
+}
+
+.booking-service span {
+  display: block;
+  color: var(--gold-strong);
+  font-family: var(--font-display);
+  font-size: 1rem;
+}
+
+.status {
+  justify-self: start;
+  padding: 0.28rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.status-confirmed {
+  border: 1px solid rgba(134, 199, 154, 0.35);
+  background: rgba(134, 199, 154, 0.1);
+  color: var(--ok);
+}
+
+.status-done {
+  border: 1px solid var(--line);
+  background: var(--gold-soft);
+  color: var(--gold-strong);
+}
+
+.status-cancelled {
+  border: 1px solid rgba(229, 141, 125, 0.3);
+  background: rgba(229, 141, 125, 0.08);
+  color: var(--danger);
+}
+
+.booking-actions {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.booking-actions .btn {
+  padding: 0.45rem 0.7rem;
+  font-size: 0.68rem;
+}
+
+.btn-danger {
+  border-color: rgba(229, 141, 125, 0.35);
+  color: var(--danger);
+}
+
+.btn-danger:hover {
+  border-color: var(--danger);
+  color: #f2b8ad;
+  transform: translateY(-1px);
+}
+
+.admin-empty {
+  padding: 3rem 1.5rem;
+  border: 1px dashed var(--line);
+  border-radius: var(--radius-sm);
+  background: rgba(201, 162, 90, 0.03);
+  text-align: center;
+}
+
+.admin-empty strong {
+  display: block;
+  margin-bottom: 0.2rem;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 400;
+}
+
+.admin-empty span {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.admin-error {
+  padding: 1rem;
+  border: 1px solid rgba(229, 141, 125, 0.4);
+  border-radius: var(--radius-sm);
+  background: rgba(229, 141, 125, 0.08);
+  color: #f2b8ad;
+  font-size: 0.88rem;
+}
+
+@media (max-width: 900px) {
+  .booking-row {
+    grid-template-columns: 64px minmax(0, 1fr) auto;
+    gap: 0.6rem 0.9rem;
+  }
+
+  .booking-service {
+    grid-column: 2;
+  }
+
+  .status {
+    grid-column: 3;
+    grid-row: 1;
+  }
+
+  .booking-actions {
+    grid-column: 2 / -1;
+  }
+}
+
+@media (max-width: 640px) {
+  .admin-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .admin-toolbar {
+    align-items: stretch;
+  }
+
+  .date-nav {
+    flex-wrap: wrap;
+  }
+
+  .booking-row {
+    grid-template-columns: 56px minmax(0, 1fr);
+  }
+
+  .status {
+    grid-column: 2;
+    grid-row: auto;
+    justify-self: start;
+  }
+
+  .booking-service {
+    grid-column: 2;
+  }
+
+  .booking-actions {
+    grid-column: 2;
+  }
+}

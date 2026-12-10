@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agenda — Navalha &amp; Ouro</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0b0907">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/admin.css">
+</head>
+<body class="admin-body">
+  <header class="site-header is-scrolled">
+    <div class="container header-inner">
+      <a class="brand" href="/" aria-label="Navalha &amp; Ouro — site">
+        <span class="brand-mark" aria-hidden="true">N<em>&amp;</em>O</span>
+        <span class="brand-text">Navalha <em>&amp;</em> Ouro<small>Painel interno</small></span>
+      </a>
+      <a class="btn btn-ghost btn-sm" href="/">Ver site</a>
+    </div>
+  </header>
+
+  <main class="admin-main container">
+    <section class="admin-gate" id="gate">
+      <div class="admin-card">
+        <p class="eyebrow">Painel interno</p>
+        <h1>Agenda do dia</h1>
+        <p class="admin-lead">Informe o token de acesso para visualizar e gerenciar as reservas.</p>
+        <form id="gate-form" class="gate-form">
+          <div class="field">
+            <label for="token">Token de acesso</label>
+            <input id="token" name="token" type="password" autocomplete="current-password" placeholder="ADMIN_TOKEN" required>
+          </div>
+          <p class="field-error" id="gate-error"></p>
+          <button class="btn btn-gold btn-block" type="submit">Entrar</button>
+        </form>
+        <p class="admin-hint">Na demo local o token padrão é <code>demo-admin</code>. Em produção, defina <code>ADMIN_TOKEN</code>.</p>
+      </div>
+    </section>
+
+    <section class="admin-panel" id="panel" hidden>
+      <div class="admin-topbar">
+        <div>
+          <p class="eyebrow">Painel interno</p>
+          <h1>Agenda do dia</h1>
+        </div>
+        <button class="link-btn" id="logout" type="button">Sair</button>
+      </div>
+
+      <div class="admin-toolbar">
+        <div class="date-nav">
+          <button class="icon-btn" id="prev-day" type="button" aria-label="Dia anterior">←</button>
+          <input type="date" id="admin-date" aria-label="Data da agenda">
+          <button class="icon-btn" id="next-day" type="button" aria-label="Próximo dia">→</button>
+          <button class="btn btn-ghost btn-sm" id="today-btn" type="button">Hoje</button>
+        </div>
+        <button class="btn btn-ghost btn-sm" id="refresh" type="button">Atualizar</button>
+      </div>
+
+      <div class="admin-stats" id="admin-stats"></div>
+      <div class="admin-list" id="admin-list" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <script src="/admin.js" defer></script>
+</body>
+</html>

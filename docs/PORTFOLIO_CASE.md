@@ -40,3 +40,15 @@ Detalhes e comandos: `reports/HOMOLOGATION_REPORT.md` e `CHANGELOG.md`.
 - Capacidade de projetar ambiente de desenvolvimento com IA com **controles de segurança reais** (não só prompt).
 - Operação orientada a evidência (PASS/FAIL/PENDING), não a “acho que funciona”.
 - Entrega reproduzível: qualquer máquina com Docker pode subir o mesmo stack.
+
+## Case 02 — produto real: agendamento para barbearia
+
+O case 01 prova a base de engenharia e governança. O case 02 prova a entrega de **produto**: uma landing page de alta conversão com agenda online e painel administrativo, empacotada em Docker e validada por testes e CI.
+
+- **Código:** `workspace/barber-demo/`
+- **Case detalhado:** `docs/CASE_02_BARBEARIA.md`
+- **Evidências:** 15/15 testes unitários, 18/18 verificações E2E, container non-root/read-only, persistência em volume.
+- **Post pronto:** `docs/POST_LINKEDIN_CASE_02.md`
+- **Prospecção:** `docs/PROSPECCAO_AGENCIAS.md`
+
+É a ponte entre “infraestrutura homologada” e “sistema que um cliente usa no dia a dia”.
