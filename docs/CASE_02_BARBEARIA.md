@@ -48,6 +48,7 @@ Depois da confirmação, o cliente recebe um código, um link pronto de WhatsApp
 | --- | --- |
 | Testes unitários (`npm test`) | **15/15 PASS** |
 | Smoke E2E (`npm run smoke`) | **18/18 PASS** — reserva, 409, `.ics`, admin, cancelamento e slot liberado |
+| CI no GitHub | **verde** — [run `48443789801`](https://github.com/k3L0w/vsh-ai-software-house/actions/runs/48443789801): unit tests + Docker build + E2E smoke |
 | Container | `healthy`, `user=1000(node)`, `readOnly=true`, `cap_drop=ALL` |
 | Persistência | reserva sobrevive a `docker compose restart`; escrita fora do volume bloqueada |
 | Responsividade | 320, 360 e 390 px sem overflow horizontal; desktop 1440 px validado |

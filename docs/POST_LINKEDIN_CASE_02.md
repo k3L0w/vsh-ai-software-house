@@ -2,7 +2,7 @@
 
 ## Versão principal (feed)
 
-> **Formato:** texto + carrossel de 5 imagens (`docs/linkedin/`).
+> **Formato:** texto + carrossel de 6 imagens (`docs/linkedin/`).
 >
 > **Objetivo:** provar capacidade de entrega ponta a ponta e gerar conversa com barbearias e agências.
 
@@ -71,10 +71,12 @@ Se tiver um projeto na fila, me manda o escopo. Respondo com prazo e faixa.
 | 3 | `docs/linkedin/03-mobile.jpg` | “4 passos. Menos de 1 minuto.” | Fluxo de agendamento no mobile. |
 | 4 | `docs/linkedin/04-admin.jpg` | “O barbeiro vê o dia inteiro.” | Painel administrativo com reservas do dia. |
 | 5 | `docs/linkedin/05-evidencias.jpg` | “15 testes. 18 checks E2E. Docker non-root.” | Cartão com evidências de testes e hardening. |
+| 6 | `docs/linkedin/06-ci.jpg` | “Verde de verdade. Run público, não promessa.” | Print real do run do workflow Barber Demo CI no GitHub, com testes e Docker/E2E aprovados. |
 
 ## Checklist antes de publicar
 
 - [ ] `main` atualizada e CI verde no GitHub Actions.
+- [ ] Print do run real anexado (`docs/linkedin/06-ci.jpg`, run `48443789801`).
 - [ ] Link do repositório abre sem login (repo público).
 - [ ] Nenhum segredo, `.env`, `data/` ou print com dado real no commit.
 - [ ] Imagens em 1200×1200 px, sem texto cortado na prévia do LinkedIn.
