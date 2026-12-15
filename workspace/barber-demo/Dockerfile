@@ -1,5 +1,5 @@
 # Base image pinned by digest for reproducibility (review periodically).
-FROM node:24-alpine@sha256:c20202e30389495313c0525dea9595a486ff2b09dda6bdf40bf95706e2498a54
+FROM node:26-alpine@sha256:86e5f875d14818ce8131f24a3e8936c20694140045b8f03b645e60534852424e
 
 LABEL org.opencontainers.image.title="Navalha & Ouro — demo de agendamento"
 LABEL org.opencontainers.image.description="Landing page + API de agendamento para barbearia, sem dependências npm."
